@@ -11,7 +11,7 @@ import torch
 import yaml
 
 from data.data_module import KineticsDataModule
-from inference.test_support import ReplayLoader, file_digest, labelled_frame, metrics, predict
+from inference.test_support import file_digest, labelled_frame, metrics, predict
 from model.residual_correction import TrainFeatures, predict_fitted
 
 
@@ -46,6 +46,7 @@ def run(task, config, model_dir, device):
     if manifest["task"] != task or len(manifest["models"]) != 10:
         raise ValueError("Expected the published ten-member ensemble for the selected task")
     config["task"] = task
+    config["data"]["num_workers"] = config["data"].get("inference_workers", 0)
     module = KineticsDataModule(config)
     for split, digest in manifest["split_sha256"].items():
         check_digest(getattr(module, f"{split}_csv"), digest)
@@ -56,7 +57,7 @@ def run(task, config, model_dir, device):
         checkpoints.append(path)
     test = module._make_dataset(module.test_csv)
     test_frame = labelled_frame(test, module.task_config)
-    loader = ReplayLoader(module._loader(test, shuffle=False))
+    loader = module._loader(test, shuffle=False)
     matrix = np.column_stack([predict(path, config, loader, device) for path in checkpoints])
     return correct_predictions(matrix, test_frame, model_dir, manifest)
 

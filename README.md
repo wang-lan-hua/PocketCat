@@ -4,7 +4,7 @@ PocketCat predicts enzyme turnover numbers (kcat) and Michaelis constants (Km). 
 
 ## Model
 
-PocketCat reads cached layer-33 ESM-2 residue embeddings and builds ligand graphs from SMILES with RDKit. The Km ensemble uses enzyme-conditioned GINE message passing. Both archived architectures use pocket-guided bidirectional attention between ligand atoms and enzyme residues, then masked pooling and an MLP. The kcat ensemble uses the archived architecture in model/legacy_pocketcat.py, with its corresponding graph implementation.
+PocketCat reads cached layer-33 ESM-2 residue embeddings and builds ligand graphs from SMILES with RDKit. Both archived architectures use enzyme-conditioned GINE message passing and pocket-guided bidirectional attention between ligand atoms and enzyme residues, then masked pooling and an MLP. The kcat ensemble uses the archived architecture in model/legacy_pocketcat.py, with its corresponding graph implementation.
 
 Both ensembles have ten members. The archived settings use a 512-dimensional hidden representation, four graph layers, three attention blocks, eight attention heads, dropout 0.1, a batch size of 32, AdamW with learning rate 1e-4 and weight decay 0.05, and a maximum of 60 epochs. The checkpoints were selected on validation MSE. The residual correctors use labeled training neighbors and descriptors, with ridge alpha 1000 fitted on validation residuals. Each ensemble has its own corrector.
 
@@ -58,7 +58,7 @@ python -m inference.predict_test --task kcat --output outputs/kcat_test_predicti
 python -m inference.predict_test --task km --output outputs/km_test_predictions.csv
 ~~~
 
-P2Rank is installed separately. Pocket preparation extracts residue probabilities and ESM-2 stores one residue embedding tensor per structure identifier. The dataset aligns pocket probabilities to the same residue window as the embeddings and pads atom graphs and residue sequences for batching. Long sequences follow the crop rule in data/preprocessing/precompute_esm.py. The inference command checks split hashes and checkpoint hashes, then runs every model and applies the saved validation-fitted correction.
+P2Rank is installed separately. Pocket preparation extracts residue probabilities and ESM-2 stores one residue embedding tensor per structure identifier. The dataset aligns pocket probabilities to the same residue window as the embeddings and pads atom graphs and residue sequences for batching. Long sequences follow the crop rule in data/preprocessing/precompute_esm.py. The inference command checks split and checkpoint hashes, runs every model, and applies the saved correction. The JSON report includes the prediction differences from the archive.
 
 ## Training
 

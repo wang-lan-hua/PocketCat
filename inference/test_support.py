@@ -32,21 +32,6 @@ def labelled_frame(dataset, task_config: dict) -> pd.DataFrame:
     })
 
 
-class ReplayLoader:
-    """Load evaluation batches once, then replay the unchanged CPU batches per model."""
-
-    def __init__(self, loader):
-        self.loader = loader
-        self.batches = None
-
-    def __len__(self) -> int:
-        return len(self.loader)
-
-    def __iter__(self):
-        if self.batches is None:
-            self.batches = list(self.loader)
-        return iter(self.batches)
-
 def predict(checkpoint: Path, config: dict, loader, device: torch.device) -> np.ndarray:
     model = load_model(checkpoint, config, device)
     values = []

@@ -11,7 +11,7 @@ import torch
 import yaml
 
 from data.data_module import KineticsDataModule
-from inference.test_support import ReplayLoader, file_digest, labelled_frame, metrics, predict
+from inference.test_support import file_digest, labelled_frame, metrics, predict
 from model.residual_correction import TrainFeatures, fit_predict
 
 
@@ -29,7 +29,7 @@ def fit(args, config: dict, checkpoints: list[Path], module: KineticsDataModule,
     raw = reference.transform(val_frame)
     cats = val_frame.substrate_smiles.to_numpy()
     y = val_frame.log10km_mean.to_numpy(float)
-    loader = ReplayLoader(module._loader(val, shuffle=False))
+    loader = module._loader(val, shuffle=False)
     columns = [predict(path, config, loader, device) for path in checkpoints]
     if any(len(column) != len(y) for column in columns):
         raise RuntimeError("Validation prediction order/length does not match filtered records")
