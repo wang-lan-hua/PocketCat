@@ -1,0 +1,82 @@
+seed: 20
+ensemble:
+  enable: true
+  size: 10
+  save_name_suffix: "Ens_DICAN_Layer3_xiaorong1_seed20_datav4" # 建议把后缀改成体现新模型的名字
+
+data:
+  train_csv: "dataset/datav4/kcat-random_train.csv"
+  val_csv: "dataset/datav4/kcat-random_val.csv"
+  test_csv: "dataset/datav4/kcat-random_test.csv"
+  cache_dir: "dataset/esm2_cache_layer33"
+  pocket_weights: "dataset/pocket_cache/pocket_weights.json"
+  
+  batch_size: 32 
+  max_substrate_atoms: 280
+  num_workers: 4
+
+model:
+  esm: "esm2_t33_650M_UR50D"
+  esm_config:
+    esm_lr: 5e-6
+  
+  unfreeze_layers: 0 
+  freeze_esm_layers: true
+  
+  hidden_dim: 512
+  use_gnn: true
+  dropout: 0.1     
+  pocket_alpha: 1.0
+
+  # [新增] 核心超参数：协同进化迭代轮数
+  # 2 = 速度快，防过拟合 (推荐)
+  # 3 = 交互更深，但显存占用稍高
+  n_co_layers: 3 
+
+
+  graph:
+    name: "gnn"
+    hidden_dim: 512
+    num_layers: 4
+
+  cross_attention:
+    use_attention: true
+    n_head: 8     # 512 / 8 = 64, 合理
+    dropout: 0.1      
+
+  header:
+    num_layers: 3
+    norm: "layer"
+    act_fn: "silu"
+
+training:
+  optimizer: "adamW"
+  lr: 1e-4           
+  weight_decay: 0.05
+  epochs: 60        
+  min_lr: 1e-6
+
+callbacks:
+  early_stop:
+    monitor: "val_mse" 
+    mode: "min"
+    patience: 60  
+    min_delta: 0.001
+
+trainer:
+  accelerator: "gpu"
+  devices: [0]         
+  precision: "bf16"      
+  gradient_clip_val: 1.0
+  log_every_n_steps: 10
+  deterministic: false
+  enable_checkpointing: true
+  accumulate_grad_batches: 1 
+
+checkpoint:
+  dirpath: "./checkpoints"
+  filename: "kcat-{epoch:02d}"
+  monitor: "val_mse" 
+  mode: "min"
+  save_last: true
+  save_top_k: 1
