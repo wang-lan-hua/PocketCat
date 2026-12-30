@@ -1,0 +1,13 @@
+task,model,label,status,reason,path,training_test_overlap_valid
+kcat,catpred,CatPred,excluded_incompatible_split,本地旧权重配套划分与当前划分不同；其训练/验证数据与当前有效测试集重叠2067条。不能在当前测试集上作为独立对比。,/root/autodl-tmp/catpred_pipeline,2067.0
+kcat,unikp,UniKP,included,核验通过,/root/autodl-tmp/kcatpre_original/ezs/kcat_pre/comparisons/unikp/runs/kcat/20261107_004758_511611_single_seed20,
+kcat,catapro,CataPro,included,核验通过,/root/autodl-tmp/kcatpre_original/ezs/kcat_pre/comparisons/catapro/runs/kcat/20261106_213013_653116_single_seed20,
+kcat,prokcat,ProKcat,included,核验通过,/root/autodl-tmp/kcatpre_original/ezs/kcat_pre/comparisons/prokcat/runs/20261106_143233_561081_single_seed20,
+kcat,kcatnet,KcatNet,included,核验通过,/root/autodl-tmp/kcatpre_original/ezs/kcat_pre/comparisons/kcatnet/runs/kcat/20261106_213028_048570_single_seed20,
+kcat,eitlem_single_task,EITLEM-single-task,included,核验通过,/root/autodl-tmp/kcatpre_original/ezs/kcat_pre/comparisons/eitlem/runs/kcat/20261110_212622_776748_single_seed20,
+km,catpred,CatPred,included,核验通过,/root/autodl-tmp/catpred_pipeline,0.0
+km,unikp,UniKP,included,核验通过,/root/autodl-tmp/kcatpre_original/ezs/kcat_pre/comparisons/unikp/runs/km/20261107_005605_193657_single_seed20,
+km,catapro,CataPro,included,核验通过,/root/autodl-tmp/kcatpre_original/ezs/kcat_pre/comparisons/catapro/runs/km/20261109_000629_777886_single_seed20,
+km,prokcat,ProKcat,not_configured,本轮没有对应任务的训练存档,,
+km,kcatnet,KcatNet,included,核验通过,/root/autodl-tmp/kcatpre_original/ezs/kcat_pre/comparisons/kcatnet/runs/km/20261110_120125_276465_single_seed20,
+km,eitlem_single_task,EITLEM-single-task,included,核验通过,/root/autodl-tmp/kcatpre_original/ezs/kcat_pre/comparisons/eitlem/runs/km/20261111_065056_860847_single_seed20,

@@ -17,10 +17,14 @@ lightning_logs/
 *.joblib
 *.npz
 *.pkl
-dataset/
-checkpoints/
+/checkpoints/kcat/
+/checkpoints/km/
 diagnostics/
 .cache/
 wandb/
 *.orig
 *.zip
+/data/features/
+/data/structures/
+/outputs/
+*.tar

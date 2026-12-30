@@ -1,0 +1,15 @@
+{
+  "evaluation_date": "2026-11-12T10:05:25.231528+08:00",
+  "seed": 20,
+  "bootstrap_repeats": 1000,
+  "difference_definition": "Ours - baseline",
+  "environment": {
+    "python": "3.10.12",
+    "rdkit": "2023.09.2",
+    "numpy": "1.26.0",
+    "pandas": "2.1.1",
+    "matplotlib": "3.8.0",
+    "scipy": "1.11.3",
+    "torch": "2.1.0+cu121"
+  }
+}

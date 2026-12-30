@@ -1,0 +1,109 @@
+{
+  "task": "kcat",
+  "architecture": "legacy_kcat",
+  "split_sha256": {
+    "train": "e122356ccabe854ffc43afc77318e50928ea65c24c46969690743942f368b3b7",
+    "val": "3ab32f828a857e69b8348c3f92028556114c8f5f9cd20f0c780b09d34c9142d3",
+    "test": "7a0f832fb8c63f3cc90bf9ee0bf3f17f621e88ef0a49a54bb80b087fac24d2f7"
+  },
+  "correction": {
+    "kind": "descriptor_neighbors",
+    "alpha": 1000.0
+  },
+  "models": [
+    {
+      "file": "model_00.pt",
+      "source_filename": "best-epoch30-val_mse1.2488.ckpt",
+      "source_sha256": "5d2967dcfbef441a4084c5fc7b5ae605538f2a72c00115afb67c4d17f09b0a20",
+      "sha256": "d927e0c2513bcf91f118fcd9d26aec9aad6165cb07cb09bbea3a58022ed44b5a",
+      "epoch_index": 30,
+      "seed": 20
+    },
+    {
+      "file": "model_01.pt",
+      "source_filename": "best-epoch49-val_mse1.2176.ckpt",
+      "source_sha256": "699adce94520e31aa16b800ddb4ee5ca94acb18ad4fa2bc7138a5067d18192ff",
+      "sha256": "ff40560b63e1cbc177f7f7be006ed46373f2e908af937805a44e9dc5aac976b3",
+      "epoch_index": 49,
+      "seed": 20
+    },
+    {
+      "file": "model_02.pt",
+      "source_filename": "best-epoch37-val_mse1.2556.ckpt",
+      "source_sha256": "d5379b667e867a04deb8a32ec3a0bfbdb04c3be262a8c6f7e1030a90f9f0a43f",
+      "sha256": "4ab0f6e29aa7635ae4bf09f9e08827b161f572b1e32257168e43c5078b14f191",
+      "epoch_index": 37,
+      "seed": 20
+    },
+    {
+      "file": "model_03.pt",
+      "source_filename": "best-epoch55-val_mse1.2861.ckpt",
+      "source_sha256": "5bf89208439776ac9a596f85c4fd90edaca8e288e1106d6631cc97a38b372e1d",
+      "sha256": "32329a3e4878918be71065360f7ffde1bde663bff2f4883ec5834394bc6933dc",
+      "epoch_index": 55,
+      "seed": 20
+    },
+    {
+      "file": "model_04.pt",
+      "source_filename": "best-epoch51-val_mse1.2143.ckpt",
+      "source_sha256": "bd57685f5c6c19ff8080a06c6b8c9ac72f377a37264021601b8e04e3cdd6e6e5",
+      "sha256": "dce446e3588d996caa8cedcd2a12d9e2b16f458e6126673768b9b68d75737c08",
+      "epoch_index": 51,
+      "seed": 20
+    },
+    {
+      "file": "model_05.pt",
+      "source_filename": "best-epoch36-val_mse1.2090.ckpt",
+      "source_sha256": "e2bb3ac61ce78c690959e0b9b77b6ae657da04ed4d886b5b16b3b12f378fd81f",
+      "sha256": "d098b8a7e9c144cb5c7b61c32259b5a8d6e00fa3f750c232762055318f8921b4",
+      "epoch_index": 36,
+      "seed": 20
+    },
+    {
+      "file": "model_06.pt",
+      "source_filename": "best-epoch45-val_mse1.2657.ckpt",
+      "source_sha256": "307297128f4b6e652f6cd4cf6d90da35c1313a23d0c5d1fde7c6f846da7cb940",
+      "sha256": "fbb403b7c9c408df040a3b37b1ed526a29c494682838a041af7a6c79716fa971",
+      "epoch_index": 45,
+      "seed": 20
+    },
+    {
+      "file": "model_07.pt",
+      "source_filename": "best-epoch24-val_mse1.2437.ckpt",
+      "source_sha256": "59927d1649c975e97cc2c62596e85097ada40b4e4bb978c90b417a7f21f1f116",
+      "sha256": "a1a197f3ca65936e85774172064af5b55ee409a4b1fd6d45833e4e6407e6c4a9",
+      "epoch_index": 24,
+      "seed": 20
+    },
+    {
+      "file": "model_08.pt",
+      "source_filename": "best-epoch52-val_mse1.2160.ckpt",
+      "source_sha256": "5008f996e44cf21ef25109fe18424965d69061005316b15498c32385397d7b52",
+      "sha256": "d278dac2cfbcf4ce3c8f116c0afcccaae18ed17c8005d8c7f1a75fa38614e1f8",
+      "epoch_index": 52,
+      "seed": 20
+    },
+    {
+      "file": "model_09.pt",
+      "source_filename": "best-epoch27-val_mse1.2534.ckpt",
+      "source_sha256": "815822a95eea9d6ee5180c95d3baaeefa57c79d4634751488d9f372507e4141a",
+      "sha256": "80ab56a7fda1dcb32f23fed753f2a4539e893db06234408ace3020135b5d020e",
+      "epoch_index": 27,
+      "seed": 20
+    }
+  ],
+  "correction_files": {
+    "ensemble_ridge.joblib": "fba9adfc0ab86577659b979f1ffa3e71d74c7d48da21619e2e6c214e8e922508",
+    "model_00_ridge.joblib": "5c68a57b428753e12ed1cc22cab590e27b448cd5ab75d98721de3fdf8fdde198",
+    "model_01_ridge.joblib": "fcb87c8e513f100a182c9fe4fee091df91b19e0341b8b1ad6be1dee17bef0b43",
+    "model_02_ridge.joblib": "4be51e3800f513276f8368a1bcb1bf198ed13541228d234d3c40acb23d17c513",
+    "model_03_ridge.joblib": "6ce7e12bb673bb1699458b3da7564e203e66c3a4d9910204784bde46aa614d14",
+    "model_04_ridge.joblib": "4eeafb76a93132b820e39fa777df466245830ae3a1f59b41e56b395503fd0a02",
+    "model_05_ridge.joblib": "e985e3f022bea489a698708085496dceae58d01d8d8d50e181ea9fde5d2ba221",
+    "model_06_ridge.joblib": "db61fac40630afb9744f4d1e75897ad74e9ea4bcda583eaf55464a6bc5bc8743",
+    "model_07_ridge.joblib": "f1a83cdde228157f6e092b44d630a2bca18146c29353a637f98e1e0483792678",
+    "model_08_ridge.joblib": "6c7c7e2564648f57caa61e130536ec141c836a6fbb5f2fbfc43129a23b54383b",
+    "model_09_ridge.joblib": "26c66423532b45925cd7ee18aa949972a86a949dab605f6754722f5e58e337cc",
+    "train_reference.joblib": "487b3dc66e46d075f978eba7c215bcb71b15c23d81103548bc79a755547418a8"
+  }
+}

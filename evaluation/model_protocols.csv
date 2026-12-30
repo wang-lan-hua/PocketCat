@@ -1,0 +1,13 @@
+task,model,label,ensemble_size,residual_correction,seed,training_data,origin,protocol
+kcat,ours,Ours,10,True,固定存档,train训练；val选择与残差拟合,已确认的三套固定权重,
+kcat,unikp,UniKP,1,False,20,train；验证选择（适用时）,本项目固定划分重训,
+kcat,catapro,CataPro,1,False,20,train；验证选择（适用时）,本项目固定划分重训,
+kcat,prokcat,ProKcat,1,False,20,train；验证选择（适用时）,本项目固定划分重训；保留公开Notebook实现限制,
+kcat,kcatnet,KcatNet,1,False,20,train；验证选择（适用时）,本项目固定划分重训,
+kcat,eitlem_single_task,EITLEM-single-task,1,False,20,train；验证选择（适用时）,本项目固定划分重训；官方单任务网络；未进行迭代迁移,single_task_no_iterative_transfer
+km,ours,Ours,10,True,固定存档,train训练；val选择与残差拟合,已确认的三套固定权重,
+km,catpred,CatPred,10,False,20,train＋val,官方发布存档；已逐输入核对划分和标签,
+km,unikp,UniKP,1,False,20,train；验证选择（适用时）,本项目固定划分重训,
+km,catapro,CataPro,1,False,20,train；验证选择（适用时）,本项目固定划分重训,
+km,kcatnet,KcatNet,1,False,20,train；验证选择（适用时）,本项目固定划分重训；Km架构适配,
+km,eitlem_single_task,EITLEM-single-task,1,False,20,train；验证选择（适用时）,本项目固定划分重训；官方单任务网络；未进行迭代迁移,single_task_no_iterative_transfer

@@ -1,0 +1,261 @@
+{
+  "kcat": {
+    "train": {
+      "path": "data/splits/kcat_train.csv",
+      "sha256": "e122356ccabe854ffc43afc77318e50928ea65c24c46969690743942f368b3b7",
+      "raw_n": 18789,
+      "usable_n": 18748,
+      "excluded": [
+        {
+          "csv_row_index": 82,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 189,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 1492,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 1754,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 1986,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 2337,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 2788,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 3777,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 3883,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 4302,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 5828,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 6229,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 6520,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 6916,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 7124,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 7391,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 7501,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 7649,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 8232,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 8317,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 9621,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 10305,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 10570,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 11427,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 12004,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 12264,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 12446,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 13444,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 13631,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 14520,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 14879,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 14895,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 15548,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 15653,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 15873,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 16115,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 16932,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 16975,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 17286,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 17724,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 18727,
+          "reason": "invalid_smiles"
+        }
+      ]
+    },
+    "val": {
+      "path": "data/splits/kcat_val.csv",
+      "sha256": "3ab32f828a857e69b8348c3f92028556114c8f5f9cd20f0c780b09d34c9142d3",
+      "raw_n": 2088,
+      "usable_n": 2085,
+      "excluded": [
+        {
+          "csv_row_index": 340,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 1767,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 1868,
+          "reason": "invalid_smiles"
+        }
+      ]
+    },
+    "test": {
+      "path": "data/splits/kcat_test.csv",
+      "sha256": "7a0f832fb8c63f3cc90bf9ee0bf3f17f621e88ef0a49a54bb80b087fac24d2f7",
+      "raw_n": 2320,
+      "usable_n": 2317,
+      "excluded": [
+        {
+          "csv_row_index": 15,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 207,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 886,
+          "reason": "invalid_smiles"
+        }
+      ]
+    }
+  },
+  "km": {
+    "train": {
+      "path": "data/splits/km_train.csv",
+      "sha256": "a20c800dc2338a8addce26360c6041f5ad6b2816c1d7bb76a171b60b4415a4b7",
+      "raw_n": 33350,
+      "usable_n": 33346,
+      "excluded": [
+        {
+          "csv_row_index": 11068,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 16261,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 18615,
+          "reason": "invalid_smiles"
+        },
+        {
+          "csv_row_index": 28185,
+          "reason": "invalid_smiles"
+        }
+      ]
+    },
+    "val": {
+      "path": "data/splits/km_val.csv",
+      "sha256": "6911483be6fa4e90ece63b6a481a49cebc124f4decab7beb13890f4773512208",
+      "raw_n": 3706,
+      "usable_n": 3706,
+      "excluded": []
+    },
+    "test": {
+      "path": "data/splits/km_test.csv",
+      "sha256": "8f26b0ff6cc3d32f9351a2c325d2953bbf84ec032c8f8c8b72b2ca6270c6a79a",
+      "raw_n": 4118,
+      "usable_n": 4117,
+      "excluded": [
+        {
+          "csv_row_index": 3985,
+          "reason": "invalid_smiles"
+        }
+      ]
+    }
+  }
+}

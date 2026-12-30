@@ -1,0 +1,13 @@
+name: pocketcat
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10.12
+  - pip
+  - pytorch=2.1.0
+  - pytorch-cuda=12.1
+  - pip:
+      - --find-links https://data.pyg.org/whl/torch-2.1.0+cu121.html
+      - -r requirements.txt

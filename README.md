@@ -1,51 +1,82 @@
 # PocketCat
 
-PocketCat predicts enzyme kinetic parameters from protein and molecular inputs. It conditions graph messages on the enzyme representation and uses pocket weights to guide atom-to-residue attention. Each task has a separate ensemble. A ridge model fitted on validation residuals uses descriptors and neighbors from the training set to correct the ensemble prediction.
+PocketCat predicts enzyme turnover numbers (kcat) and Michaelis constants (Km). This repository contains the data, code, trained parameters and archived predictions for reproducing the paper's fixed test sets.
 
-## Held-out predictions
+## Model
 
-The three CSVs contain the full-model runs selected in the original evaluation configuration (`config_ood_ec.yml`). Each file contains the measured log target, ten individual predictions and the ensemble predictions before and after correction. The table reports R² recomputed from these files.
+PocketCat reads cached layer-33 ESM-2 residue embeddings and builds ligand graphs from SMILES with RDKit. The Km ensemble uses enzyme-conditioned GINE message passing. Both archived architectures use pocket-guided bidirectional attention between ligand atoms and enzyme residues, then masked pooling and an MLP. The kcat ensemble uses the archived architecture in model/legacy_pocketcat.py, with its corresponding graph implementation.
 
-| Task | Records | Base R² | Corrected R² | File |
+Both ensembles have ten members. The archived settings use a 512-dimensional hidden representation, four graph layers, three attention blocks, eight attention heads, dropout 0.1, a batch size of 32, AdamW with learning rate 1e-4 and weight decay 0.05, and a maximum of 60 epochs. The checkpoints were selected on validation MSE. The residual correctors use labeled training neighbors and descriptors, with ridge alpha 1000 fitted on validation residuals. Each ensemble has its own corrector.
+
+See [archived kcat settings](configs/kcat_archived.yml), [Km and preprocessing settings](configs/pocketcat.yml), and the [checkpoint manifests](checkpoints/README.md).
+
+## Data and comparison protocol
+
+| Task | Valid training rows | Valid validation rows | Valid test rows | Target |
 | --- | ---: | ---: | ---: | --- |
-| kcat (s⁻¹) | 2,317 | 0.617669 | 0.627436 | [kcat](predictions/kcat_test_predictions.csv) |
-| Km (mM) | 4,117 | 0.636419 | 0.651877 | [Km](predictions/km_test_predictions.csv) |
-| Ki (mM) | 1,193 | 0.633308 | 0.642970 | [Ki](predictions/ki_test_predictions.csv) |
+| kcat | 18,748 | 2,085 | 2,317 | log10 of turnover in s⁻¹ |
+| Km | 33,346 | 3,706 | 4,117 | log10 of the Michaelis constant in mM |
 
-`sample_index` starts at zero in the **filtered** test set. Each target and prediction is on the log10 scale. Use `10 ** value` for the original units. Compare `target_log10` with `ensemble_base_log10` or `ensemble_corrected_log10`. The corrected ensemble has its own fitted corrector.
+The [six split CSVs and manifest](data/splits/) preserve the original CatPred-DB split files byte for byte. The manifest identifies excluded source rows and holds the SHA-256 for each file. The dataset discards invalid SMILES and non-finite targets in source order. In the prediction tables, sample_index is the zero-based index after filtering. The benchmark CSVs also include csv_row_index, the zero-based row in the original test file.
 
-The archived run identifiers are
+The baselines share the verified test rows for each task. Their [training protocols](evaluation/model_protocols.csv) document differences in ensemble size and use of validation data. The official CatPred Km predictions use a model trained on train plus validation. The available legacy CatPred kcat model was excluded because its train or validation data overlapped with 2,067 valid kcat test rows. See the [availability record](evaluation/baseline_availability.csv).
 
-- kcat — `0122_2007_Ens_DICAN_Layer3_xiaorong1_pk_VIP`
-- Km — `0909_195741_Ensemble_km_DICAN_Layer3_kcatkmki_v1_n10_seed20_pk`
-- Ki — `0909_195715_Ensemble_ki_DICAN_Layer3_kcatkmki_v1_n10_seed20_pk`
+## Recalculate metrics and figures
 
-## Code and inputs
+Run from the repository root. For evaluation and plotting only, Python with NumPy, pandas, SciPy and Matplotlib is sufficient. The pinned versions are in requirements.txt.
 
-- `srckcatkmkiv1/` contains the model, dataset, batch processing and ESM-2 and P2Rank preparation scripts. `trainv1.py` trains one model. `trainv1jicheng.py` trains and evaluates an ensemble.
-- `src_v2_xiaorong1/` supplies the earlier architecture required by the archived kcat checkpoints. Its training entry point reads `config_v2_xiaorong1.yml` from the working directory. This configuration points to a separate datav4 experiment. The archived kcat evaluation used the standard random split.
-- `test_neighbor_residual.py` loads both checkpoint formats and uses the training-neighbor features and fitting functions in `useless/kmtry/optimize.py`. The export retains this original import path. Ablation models are omitted.
+~~~bash
+python -m evaluation.reproduce_metrics --verify
+python -m visualization.plot_evaluation
+~~~
 
-The CSVs can be analyzed directly. To train or run inference, supply the task-specific CatPred-DB split files, residue embeddings and pocket weights under the paths in `configv1.yml`. For inference, also supply compatible checkpoints. Structure files, raw datasets, weights, caches and logs are excluded. The exported YAML files use relative paths. For existing checkpoints, the split paths must match their saved configuration.
+The first command checks split hashes, sample order, labels and prediction alignment. It recomputes R², RMSE, MAE, Pearson and Spearman statistics for the full test sets, sequence novelty groups and EC classes. Confidence intervals use 1,000 paired bootstrap draws over exact sequences with seed 20. The second command renders the OOD and EC summaries as PNG and SVG files.
 
-The Python 3.10 environment used for the entry-point checks contained PyTorch 2.1.0, torch-scatter 2.1.2+pt21cu121, PyTorch Lightning 1.9.0, TorchMetrics 1.2.0, fair-esm 2.0.0, RDKit 2023.9.2, NumPy 1.26.0, pandas 2.1.1, SciPy 1.11.3, scikit-learn 1.3.1, PyYAML 6.0.1, tqdm 4.66.1 and joblib 1.3.2. Match the torch-scatter build to the PyTorch and CUDA installation.
+| Task | Archived base R² | Archived corrected R² |
+| --- | ---: | ---: |
+| kcat | 0.617669 | 0.627436 |
+| Km | 0.636419 | 0.651877 |
 
-## Example commands
+The baseline comparison uses corrected PocketCat predictions. The [per-member PocketCat CSVs](predictions/) contain both base and corrected log10 predictions. Raise 10 to a prediction to obtain the original unit.
 
-Run from the repository root. Select one of `kcat`, `km` or `ki` explicitly. The first two commands prepare features if needed and require the input CSVs, P2Rank and structures referenced by `pdbpath`.
+## Rerun the fixed test sets
 
-```bash
-python srckcatkmkiv1/data/prepare_pockets.py --tasks km --p2rank /path/to/prank
-python srckcatkmkiv1/data/precompute_esm.py --task km
-python trainv1jicheng.py --task km --check-data
-python trainv1jicheng.py --task km
-```
+The reference environment used Python 3.10.12, PyTorch 2.1.0+cu121, Lightning 1.9.0, torch-scatter 2.1.2+pt21cu121, fair-esm 2.0.0 and RDKit 2023.09.2. The environment file targets Linux with CUDA 12.1. Use a torch-scatter build compatible with your PyTorch and CUDA installation. The inference script supports CPU and CUDA.
 
-For an existing ten-model ensemble, replace the example path with its directory.
+~~~bash
+conda env create -f environment.yml
+conda activate pocketcat
+~~~
 
-```bash
-python trainv1jicheng.py --task km --test-only /path/to/ensemble
-python test_neighbor_residual.py --task km --ensemble-dir /path/to/ensemble --expected-checkpoints 10
-```
+Download and verify both task archives as described in [checkpoints](checkpoints/README.md). Then prepare the features. The original CSVs contain source structure paths whose basenames serve as feature IDs. Place matching PDB inputs in data/structures/. The AlphaFold download and ESMFold scripts can populate structures where available. The archived study also used locally aligned pocket inputs. For exact agreement, supply the same structures and pocket alignment or point the config at the original extracted features. PDB files, cached features and logs are excluded from the distribution.
 
-The correction script requires labeled training and validation splits. It writes results under `diagnostics/neighbor_residual/`. The archived prediction files in `predictions/` remain separate.
+~~~bash
+python -m data.preprocessing.prepare_structures --tasks kcat km
+python -m data.preprocessing.prepare_pockets --tasks kcat km --p2rank /path/to/prank
+python -m data.preprocessing.precompute_esm --task all
+python -m inference.predict_test --task kcat --output outputs/kcat_test_predictions.csv
+python -m inference.predict_test --task km --output outputs/km_test_predictions.csv
+~~~
+
+P2Rank is installed separately. Pocket preparation extracts residue probabilities and ESM-2 stores one residue embedding tensor per structure identifier. The dataset aligns pocket probabilities to the same residue window as the embeddings and pads atom graphs and residue sequences for batching. Long sequences follow the crop rule in data/preprocessing/precompute_esm.py. The inference command checks split hashes and checkpoint hashes, then runs every model and applies the saved validation-fitted correction.
+
+## Training
+
+~~~bash
+python -m train.train_kcat_ensemble --config configs/kcat_archived.yml
+python -m train.train_ensemble --task km --config configs/pocketcat.yml
+python -m train.fit_residual --task km --ensemble-dir /path/to/km_ensemble --output-dir outputs/km_calibration
+~~~
+
+The residual fitting command uses train and validation only. The fixed test-set reproduction uses the published estimators.
+
+## Layout
+
+| Directory | Contents |
+| --- | --- |
+| data/preprocessing and data/splits | Feature preparation and fixed splits with provenance |
+| model and configs | Architectures and training parameters |
+| train and inference | Ensemble training, calibration and fixed test evaluation |
+| checkpoints | Release downloads and checksums |
+| predictions | PocketCat and baseline predictions |
+| evaluation and visualization | Metrics, protocols, confidence intervals and plotting |
